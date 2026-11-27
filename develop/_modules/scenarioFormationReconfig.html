@@ -173,9 +173,18 @@
 <span class="sd">.. image:: /_images/Scenarios/scenarioFormationReconfig20.svg</span>
 <span class="sd">   :align: center</span>
 
+<span class="sd">The third figure shows the measured deputy-minus-chief element differences minus the commanded</span>
+<span class="sd">differences. Zero marks the target in each panel. The semimajor axis difference is normalized</span>
+<span class="sd">by the chief's semimajor axis. Its error and the eccentricity error are shown in parts per</span>
+<span class="sd">million (ppm). The four angular errors are shown in microradians. The burns reduce all six</span>
+<span class="sd">errors over the maneuver, with a small residual remaining at the end.</span>
+
+<span class="sd">.. image:: /_images/Scenarios/scenarioFormationReconfig30.svg</span>
+<span class="sd">   :align: center</span>
+
 <span class="sd">::</span>
 
-<span class="sd">    show_plots = True, useRefAttitude = False</span>
+<span class="sd">    show_plots = True, useRefAttitude = True</span>
 
 <span class="sd">In this case, reference attitude input is included.</span>
 <span class="sd">Therefore, attitude control is executed to both achieve thruster burn and reference attitude.</span>
@@ -185,6 +194,9 @@
 <span class="sd">   :align: center</span>
 
 <span class="sd">.. image:: /_images/Scenarios/scenarioFormationReconfig21.svg</span>
+<span class="sd">   :align: center</span>
+
+<span class="sd">.. image:: /_images/Scenarios/scenarioFormationReconfig31.svg</span>
 <span class="sd">   :align: center</span>
 <span class="sd">"""</span>
 
@@ -392,14 +404,10 @@
     <span class="n">samplingTime</span> <span class="o">=</span> <span class="n">simHelpers</span><span class="o">.</span><span class="n">samplingTime</span><span class="p">(</span><span class="n">simulationTime</span><span class="p">,</span> <span class="n">dynTimeStep</span><span class="p">,</span> <span class="n">numDataPoints</span><span class="p">)</span>
     <span class="n">dataLog</span> <span class="o">=</span> <span class="n">scObject</span><span class="o">.</span><span class="n">scStateOutMsg</span><span class="o">.</span><span class="n">recorder</span><span class="p">(</span><span class="n">samplingTime</span><span class="p">)</span>
     <span class="n">dataLog2</span> <span class="o">=</span> <span class="n">scObject2</span><span class="o">.</span><span class="n">scStateOutMsg</span><span class="o">.</span><span class="n">recorder</span><span class="p">(</span><span class="n">samplingTime</span><span class="p">)</span>
-    <span class="n">attRefLog</span> <span class="o">=</span> <span class="n">spacecraftReconfigModule</span><span class="o">.</span><span class="n">attRefOutMsg</span><span class="o">.</span><span class="n">recorder</span><span class="p">(</span><span class="n">samplingTime</span><span class="p">)</span>
-    <span class="n">thrCmdLog</span> <span class="o">=</span> <span class="n">spacecraftReconfigModule</span><span class="o">.</span><span class="n">onTimeOutMsg</span><span class="o">.</span><span class="n">recorder</span><span class="p">(</span><span class="n">samplingTime</span><span class="p">)</span>
     <span class="n">attErrLog</span> <span class="o">=</span> <span class="n">attError</span><span class="o">.</span><span class="n">attGuidOutMsg</span><span class="o">.</span><span class="n">recorder</span><span class="p">(</span><span class="n">samplingTime</span><span class="p">)</span>
     <span class="n">scSim</span><span class="o">.</span><span class="n">AddModelToTask</span><span class="p">(</span><span class="n">dynTaskName</span><span class="p">,</span> <span class="n">dataLog</span><span class="p">)</span>
     <span class="n">scSim</span><span class="o">.</span><span class="n">AddModelToTask</span><span class="p">(</span><span class="n">dynTaskName</span><span class="p">,</span> <span class="n">dataLog2</span><span class="p">)</span>
-    <span class="n">scSim</span><span class="o">.</span><span class="n">AddModelToTask</span><span class="p">(</span><span class="n">dynTaskName</span><span class="p">,</span> <span class="n">attRefLog</span><span class="p">)</span>
-    <span class="n">scSim</span><span class="o">.</span><span class="n">AddModelToTask</span><span class="p">(</span><span class="n">dynTaskName</span><span class="p">,</span> <span class="n">thrCmdLog</span><span class="p">)</span>
-    <span class="n">scSim</span><span class="o">.</span><span class="n">AddModelToTask</span><span class="p">(</span><span class="n">dynTaskName</span><span class="p">,</span> <span class="n">attErrLog</span><span class="p">)</span>
+    <span class="n">scSim</span><span class="o">.</span><span class="n">AddModelToTask</span><span class="p">(</span><span class="n">fswTaskName</span><span class="p">,</span> <span class="n">attErrLog</span><span class="p">)</span>  <span class="c1"># Record after attTrackingError writes at this tick.</span>
 
     <span class="c1"># if this scenario is to interface with the BSK Viz, uncomment the following lines</span>
     <span class="c1"># to save the BSK data to a file, uncomment the saveFile line below</span>
@@ -454,13 +462,29 @@
     <span class="n">figureList</span><span class="p">[</span><span class="n">pltName</span><span class="p">]</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
     <span class="c1"># attitude control error (figure2)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">timeData</span><span class="p">,</span> <span class="n">attErr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">timeData</span><span class="p">,</span> <span class="n">attErr</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">timeData</span><span class="p">,</span> <span class="n">attErr</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">attErrLog</span><span class="o">.</span><span class="n">times</span><span class="p">()</span> <span class="o">*</span> <span class="n">macros</span><span class="o">.</span><span class="n">NANO2SEC</span> <span class="o">/</span> <span class="n">orbit_period</span><span class="p">,</span> <span class="n">attErr</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"time [orbit]"</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"MRP Error"</span><span class="p">)</span>
     <span class="n">pltName</span> <span class="o">=</span> <span class="n">fileName</span> <span class="o">+</span> <span class="s2">"2"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">useRefAttitude</span><span class="p">))</span>
     <span class="n">figureList</span><span class="p">[</span><span class="n">pltName</span><span class="p">]</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">tracking_error</span> <span class="o">=</span> <span class="n">oed</span> <span class="o">-</span> <span class="n">spacecraftReconfigModule</span><span class="o">.</span><span class="n">targetClassicOED</span>
+    <span class="n">angular_error</span> <span class="o">=</span> <span class="n">tracking_error</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:]</span>
+    <span class="n">tracking_error</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angular_error</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angular_error</span><span class="p">))</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Relative orbital-element tracking errors"</span><span class="p">)</span>
+    <span class="n">elements</span> <span class="o">=</span> <span class="p">((</span><span class="s2">"Normalized semimajor axis"</span><span class="p">,</span> <span class="s2">"ppm"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Eccentricity"</span><span class="p">,</span> <span class="s2">"ppm"</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"Inclination"</span><span class="p">,</span> <span class="s2">"µrad"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Right ascension of the ascending node"</span><span class="p">,</span> <span class="s2">"µrad"</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"Argument of periapsis"</span><span class="p">,</span> <span class="s2">"µrad"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Mean anomaly"</span><span class="p">,</span> <span class="s2">"µrad"</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">unit</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="n">tracking_error</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">elements</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">timeData</span><span class="p">,</span> <span class="n">error</span> <span class="o">*</span> <span class="mf">1e6</span><span class="p">)</span>  <span class="c1"># dimensionless to ppm, radians to microradians</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.45"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">margins</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">supxlabel</span><span class="p">(</span><span class="s2">"Time [orbits]"</span><span class="p">)</span>
+    <span class="n">figureList</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fileName</span><span class="si">}</span><span class="s2">3</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">useRefAttitude</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fig</span>
+
     <span class="k">if</span><span class="p">(</span><span class="n">show_plots</span><span class="p">):</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="s2">"all"</span><span class="p">)</span>
@@ -471,7 +495,7 @@
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">run</span><span class="p">(</span>
         <span class="n">show_plots</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>  <span class="c1"># show_plots</span>
-        <span class="n">useRefAttitude</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># useRefAttitude</span>
+        <span class="n">useRefAttitude</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># useRefAttitude</span>
     <span class="p">)</span>
 </pre></div>
 

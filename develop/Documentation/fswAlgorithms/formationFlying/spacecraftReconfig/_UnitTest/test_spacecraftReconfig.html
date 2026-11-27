@@ -168,6 +168,36 @@
 <div class="toctree-wrapper compound">
 </div>
 <dl class="py function" id="module-test_spacecraftReconfig">
+<dt class="sig sig-object py" id="test_spacecraftReconfig.burn_module">
+<span class="sig-prename descclassname"><span class="pre">test_spacecraftReconfig.</span></span><span class="sig-name descname"><span class="pre">burn_module</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/test_spacecraftReconfig.html#burn_module"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_spacecraftReconfig.burn_module" title="Link to this definition"></a></dt>
+<dd><p>Provide a module with live navigation, vehicle, and thruster inputs.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_spacecraftReconfig.test_burn_clock_after_long_gap">
+<span class="sig-prename descclassname"><span class="pre">test_spacecraftReconfig.</span></span><span class="sig-name descname"><span class="pre">test_burn_clock_after_long_gap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">burn_module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">existing_plan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capfd</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/test_spacecraftReconfig.html#test_burn_clock_after_long_gap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_spacecraftReconfig.test_burn_clock_after_long_gap" title="Link to this definition"></a></dt>
+<dd><p>Plan from the first navigation sample, including after a long pause expires an old plan.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_spacecraftReconfig.test_burn_clock_within_long_orbit">
+<span class="sig-prename descclassname"><span class="pre">test_spacecraftReconfig.</span></span><span class="sig-name descname"><span class="pre">test_burn_clock_within_long_orbit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">burn_module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_ref_attitude</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/test_spacecraftReconfig.html#test_burn_clock_within_long_orbit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_spacecraftReconfig.test_burn_clock_within_long_orbit" title="Link to this definition"></a></dt>
+<dd><p>Keep a future burn across a pause, then replan if its entire window was missed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_spacecraftReconfig.test_fractional_burn_start">
+<span class="sig-prename descclassname"><span class="pre">test_spacecraftReconfig.</span></span><span class="sig-name descname"><span class="pre">test_fractional_burn_start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">burn_module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">burn_slot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_slot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">first_tick</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/test_spacecraftReconfig.html#test_fractional_burn_start"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_spacecraftReconfig.test_fractional_burn_start" title="Link to this definition"></a></dt>
+<dd><p>Check ignition and the return to nominal attitude across the scheduled burn window.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_spacecraftReconfig.test_normalized_semimajor_axis_target">
+<span class="sig-prename descclassname"><span class="pre">test_spacecraftReconfig.</span></span><span class="sig-name descname"><span class="pre">test_normalized_semimajor_axis_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">burn_module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/test_spacecraftReconfig.html#test_normalized_semimajor_axis_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_spacecraftReconfig.test_normalized_semimajor_axis_target" title="Link to this definition"></a></dt>
+<dd><p>A formation on its target orbit can coast to the predicted one-orbit phase difference.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="test_spacecraftReconfig.test_spacecraftReconfig">
 <span class="sig-prename descclassname"><span class="pre">test_spacecraftReconfig.</span></span><span class="sig-name descname"><span class="pre">test_spacecraftReconfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_plots</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">useRefAttitude</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../../_modules/test_spacecraftReconfig.html#test_spacecraftReconfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_spacecraftReconfig.test_spacecraftReconfig" title="Link to this definition"></a></dt>
 <dd><p>Module Unit Test</p>

@@ -500,7 +500,13 @@ Therefore, attitude control is executed to achieve thruster burn.
 This resulting feedback control error is shown below.</p>
 <img alt="../_images/scenarioFormationReconfig10.svg" class="align-center" src="../_images/scenarioFormationReconfig10.svg" />
 <img alt="../_images/scenarioFormationReconfig20.svg" class="align-center" src="../_images/scenarioFormationReconfig20.svg" />
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">show_plots</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">useRefAttitude</span> <span class="o">=</span> <span class="kc">False</span>
+<p>The third figure shows the measured deputy-minus-chief element differences minus the commanded
+differences. Zero marks the target in each panel. The semimajor axis difference is normalized
+by the chief’s semimajor axis. Its error and the eccentricity error are shown in parts per
+million (ppm). The four angular errors are shown in microradians. The burns reduce all six
+errors over the maneuver, with a small residual remaining at the end.</p>
+<img alt="../_images/scenarioFormationReconfig30.svg" class="align-center" src="../_images/scenarioFormationReconfig30.svg" />
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">show_plots</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">useRefAttitude</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
 <p>In this case, reference attitude input is included.
@@ -508,6 +514,7 @@ Therefore, attitude control is executed to both achieve thruster burn and refere
 This resulting feedback control error is shown below.</p>
 <img alt="../_images/scenarioFormationReconfig11.svg" class="align-center" src="../_images/scenarioFormationReconfig11.svg" />
 <img alt="../_images/scenarioFormationReconfig21.svg" class="align-center" src="../_images/scenarioFormationReconfig21.svg" />
+<img alt="../_images/scenarioFormationReconfig31.svg" class="align-center" src="../_images/scenarioFormationReconfig31.svg" />
 </section>
 <dl class="py function">
 <dt class="sig sig-object py" id="scenarioFormationReconfig.run">

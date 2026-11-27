@@ -258,6 +258,9 @@ description provides information on what this message is used for.</p>
 <li><p>This module uses classic orbital element, so this module cannot be applied to near-circular or near-equatorial orbits.</p></li>
 <li><p>Too long or too short attControlTime may result in control error.</p></li>
 <li><p>Impulsive maneuvers are approximated by steady thrust of a certain period.</p></li>
+<li><p>Choose a task period short enough to sample each intended burn window. If an update
+arrives at or after the end of a pending burn, the module clears the plan and uses
+the next navigation update to replan. The remaining burns depended on the missed impulse.</p></li>
 </ul>
 </section>
 <section id="user-guide">
@@ -268,7 +271,11 @@ description provides information on what this message is used for.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">mu</span></code> gravitational constant for a central body in m^3/s^2</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">targetClassicOED</span></code> desired orbital element difference.</p></li>
 </ul>
-<p>For <code class="docutils literal notranslate"><span class="pre">targetClassicOED</span></code>, normalized semi major axis must be used.</p>
+<p>The first entry of <code class="docutils literal notranslate"><span class="pre">targetClassicOED</span></code> is the desired deputy-minus-chief semimajor axis
+difference divided by the chief’s semimajor axis. For example, a target of 0.0001
+with an 11,000 km chief semimajor axis requests a deputy orbit 1.1 km larger.
+The mean anomaly difference is targeted at the end of one chief orbital period.
+If the commanded semimajor axes differ, their mean anomalies continue to drift after the maneuver.</p>
 <hr class="docutils" />
 <div class="breathe-sectiondef docutils container">
 <p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
@@ -459,7 +466,7 @@ description provides information on what this message is used for.</p>
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N24spacecraftReconfigConfig16targetClassicOEDE">
 <span id="_CPPv3N24spacecraftReconfigConfig16targetClassicOEDE"></span><span id="_CPPv2N24spacecraftReconfigConfig16targetClassicOEDE"></span><span id="spacecraftReconfigConfig::targetClassicOED__doubleA"></span><span class="target" id="structspacecraft_reconfig_config_1a6e724aaf2085431c5a63ddee478c5719"></span><span class="kt"><span class="pre">double</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">targetClassicOED</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">6</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N24spacecraftReconfigConfig16targetClassicOEDE" title="Link to this definition"></a><br /></dt>
-<dd><p>target classic orital element difference, SMA should be normalized </p>
+<dd><p>Target element differences, with delta a divided by the chief semimajor axis. </p>
 </dd></dl>
 
 <dl class="cpp var">
@@ -502,6 +509,12 @@ description provides information on what this message is used for.</p>
 <dt class="sig sig-object cpp" id="_CPPv4N24spacecraftReconfigConfig9bskLoggerE">
 <span id="_CPPv3N24spacecraftReconfigConfig9bskLoggerE"></span><span id="_CPPv2N24spacecraftReconfigConfig9bskLoggerE"></span><span id="spacecraftReconfigConfig::bskLogger__BSKLoggerP"></span><span class="target" id="structspacecraft_reconfig_config_1a2d38de4f42d167fae98ecd058199e3ea"></span><span class="n"><span class="pre">BSKLogger</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">bskLogger</span></span></span><a class="headerlink" href="#_CPPv4N24spacecraftReconfigConfig9bskLoggerE" title="Link to this definition"></a><br /></dt>
 <dd><p>BSK Logging. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N24spacecraftReconfigConfig13planStartTimeE">
+<span id="_CPPv3N24spacecraftReconfigConfig13planStartTimeE"></span><span id="_CPPv2N24spacecraftReconfigConfig13planStartTimeE"></span><span id="spacecraftReconfigConfig::planStartTime__uint64_t"></span><span class="target" id="structspacecraft_reconfig_config_1a4c94e4bbe08642cf4112c22b78becb72"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">planStartTime</span></span></span><a class="headerlink" href="#_CPPv4N24spacecraftReconfigConfig13planStartTimeE" title="Link to this definition"></a><br /></dt>
+<dd><p>[ns] update that created the active burn schedule </p>
 </dd></dl>
 
 </div>

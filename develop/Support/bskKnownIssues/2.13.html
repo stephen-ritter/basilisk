@@ -437,6 +437,20 @@ Upgrading is required to prevent the overwrite; using the filter output’s
 <code class="docutils literal notranslate"><span class="pre">timeTag</span></code> only works around the incorrect navigation timestamp.</p></li>
 <li><p>In Basilisk 0.7.2 through 2.12.2, <a class="reference internal" href="../../Documentation/fswAlgorithms/imageProcessing/pixelLineConverter/pixelLineConverter.html#pixellineconverter"><span class="std std-ref">C Module: pixelLineConverter</span></a> adds a half-pixel offset on each image axis with an odd pixel count (#1717).
 On affected releases, subtract 0.5 pixels from the measured circle coordinate sent to the converter on each odd axis. Remove this correction after upgrading to the fixed version.</p></li>
+<li><p>In Basilisk 1.7.2 through 2.12.2, <a class="reference internal" href="../../Documentation/fswAlgorithms/formationFlying/spacecraftReconfig/spacecraftReconfig.html#spacecraftreconfig"><span class="std std-ref">C Module: spacecraftReconfig</span></a> rounded the per-thruster
+half-burn duration down to whole seconds when checking for ignition (issue #1718).
+This could delay the command and release the burn attitude before the commanded pulse ended.
+A plan created at simulation time zero also ran one task interval late because its clock
+discarded the first interval.
+On affected releases, remove the integer cast on <code class="docutils literal notranslate"><span class="pre">thrustOnTime</span></code> in all three burn-start checks
+and change their comparisons from <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> to <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> so a tick exactly at ignition fires on time.
+Backport the clock fix to measure from the integer planning epoch. This also prevents
+accumulated roundoff from delaying ignition after repeated fractional-second updates.
+In Basilisk 2.8.0 through 2.12.2, a gap of more than about 104 days between updates
+could also stall an active plan. On those releases, reset the module when reactivating it
+after such a gap to build a fresh plan from the current navigation inputs.
+On affected releases, also reset before resuming if a scheduled burn window has passed.
+Otherwise the module can command the missed impulse at the wrong orbital position.</p></li>
 <li><p>Basilisk 2.12.2 omits a short-period longitude term in <code class="docutils literal notranslate"><span class="pre">clMeanOscMap</span></code>
 (issue <a class="reference external" href="https://github.com/AVSLab/basilisk/issues/1728">1728</a>). This biases
 the mapped argument of periapsis for eccentric orbits and can cause
@@ -860,6 +874,11 @@ needs downloading. Local files, valid cached files, and explicit external
 download URLs avoid the lookup; release-tag selection and the fallback to
 <code class="docutils literal notranslate"><span class="pre">develop</span></code> are preserved when a download is required.</p></li>
 <li><p>In Basilisk 2.12.2, <a class="reference internal" href="../../Documentation/simulation/environment/dentonFluxModel/dentonFluxModel.html#dentonfluxmodel"><span class="std std-ref">C++ Module: dentonFluxModel</span></a> accepts 41 through 50 output energies despite having space for only 40 in its internal energy array. These counts cause out-of-bounds accesses and incorrect output energies and fluxes. A count of zero also reaches an integer division by zero. The internal output-energy array now matches the flux message capacity, and initialization rejects counts outside 1 through 50. On affected versions, use 1 through 40 output energies.</p></li>
+<li><p>In Basilisk 2.7.0 through 2.12.2, <a class="reference internal" href="../../examples/scenarioFormationReconfig.html#scenarioformationreconfig"><span class="std std-ref">scenarioFormationReconfig</span></a> could repeatedly
+warn about an unwritten thruster command before the first burn. Its attitude-error plot
+also began with an unwritten sample and then showed the previous flight software update.
+Remove the unused thruster-command and attitude-reference recorders and schedule the
+attitude-error recorder on the flight software task after <a class="reference internal" href="../../Documentation/fswAlgorithms/attGuidance/attTrackingError/attTrackingError.html#atttrackingerror"><span class="std std-ref">C Module: attTrackingError</span></a>.</p></li>
 <li><p>In Basilisk <code class="docutils literal notranslate"><span class="pre">2.12.2</span></code>, <code class="docutils literal notranslate"><span class="pre">astroFunctions.ephemeridesMeeus</span></code> evaluates the
 quadratic time coefficients for Saturn, Uranus, and Neptune as linear terms.
 Uranus and Neptune also use angular elements referred to the equinox of date,
@@ -878,6 +897,10 @@ Angular momentum and energy are evaluated with at least double precision,
 including for integer and mixed-precision inputs.
 Both radial and nonradial states at escape energy within roundoff return
 <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">e</span> <span class="pre">=</span> <span class="pre">1</span></code>.</p></li>
+<li><p>In Basilisk 1.7.2 through 2.12.2, <a class="reference internal" href="../../Documentation/fswAlgorithms/formationFlying/spacecraftReconfig/spacecraftReconfig.html#spacecraftreconfig"><span class="std std-ref">C Module: spacecraftReconfig</span></a> treated the documented
+normalized semimajor-axis target as a distance in meters. A zero target was unaffected.
+Backport the normalized target conversion and its one-orbit mean-anomaly drift correction
+when using a nonzero target on those releases.</p></li>
 <li><p>In Basilisk 2.12.x, <a class="reference internal" href="../../Documentation/simulation/environment/spiceInterface/spiceInterface.html#spiceinterface"><span class="std std-ref">C++ Module: spiceInterface</span></a> position reconstruction could return nonfinite
 position and velocity for knot intervals longer than <span class="math notranslate nohighlight">\(2^{53}\)</span> nanoseconds (about
 104.25 days). The fix uses the configured interval in seconds for each knot query.
