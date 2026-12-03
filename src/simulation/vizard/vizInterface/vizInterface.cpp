@@ -1290,11 +1290,15 @@ void VizInterface::WriteProtobuffer(uint64_t CurrentSimNanos)
             google::protobuf::uint8* end =
                 google::protobuf::io::CodedOutputStream::WriteVarint32ToArray(byteCount, varIntBuffer);
             unsigned long varIntBytes = (unsigned long)(end - varIntBuffer);
-            // Save message to file if saveFile flag is true, and if Vizard is not being terminated
+            message->SerializeToString(&serializedMessage);
+            // Save message to file if saveFile flag is true, and if Vizard is not being terminated.
+            // The length and the message are written together: the noDisplay camera path below returns early.
             if (this->saveFile && !this->liveSettings.terminateVizard) {
                 this->outputStream.write(reinterpret_cast<char*>(varIntBuffer), static_cast<int>(varIntBytes));
+                this->outputStream.write(serializedMessage.data(),
+                                         static_cast<std::streamsize>(serializedMessage.size()));
+                this->outputStream.flush();
             }
-            message->SerializeToString(&serializedMessage);
         }
 
         // Check whether noDisplay mode should generate imagery from Vizard at this timestep
@@ -1396,11 +1400,6 @@ void VizInterface::WriteProtobuffer(uint64_t CurrentSimNanos)
                 }
             }
         }
-        /*!  Write protobuffer to file */
-        if (!this->saveFile || !message->SerializeToOstream(&this->outputStream)) {
-            return;
-        }
-        this->outputStream.flush();
     }
 }
 
